@@ -775,8 +775,8 @@ async function romanize(texts,lang){
   if(lang==='ko')return texts.map(romanizeKo);
   if(lang==='zh'){const {pinyin}=await import('https://cdn.jsdelivr.net/npm/pinyin-pro@3/+esm');return texts.map(t=>pinyin(t,{toneType:'symbol',nonZh:'consecutive'}))}
   if(lang==='ja'){   // ทำใน Web Worker: สร้างพจนานุกรมญี่ปุ่นหนักมาก ถ้าทำในหน้าเว็บจะค้าง
-    if(!kuro){const src=`self.window=self;importScripts('https://cdn.jsdelivr.net/npm/kuroshiro@1.2.0/dist/kuroshiro.min.js','https://cdn.jsdelivr.net/npm/kuroshiro-analyzer-kuromoji@1.1.0/dist/kuroshiro-analyzer-kuromoji.min.js');
-let k;onmessage=async e=>{try{if(!k){const K=self.Kuroshiro.default||self.Kuroshiro,A=self.KuromojiAnalyzer.default||self.KuromojiAnalyzer;k=new K();await k.init(new A({dictPath:'https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/dict/'}))}
+    if(!kuro){const src=`self.window=self;
+let k;onmessage=async e=>{try{if(!k){importScripts('https://cdn.jsdelivr.net/npm/kuroshiro@1.2.0/dist/kuroshiro.min.js','https://cdn.jsdelivr.net/npm/kuroshiro-analyzer-kuromoji@1.1.0/dist/kuroshiro-analyzer-kuromoji.min.js');const K=self.Kuroshiro.default||self.Kuroshiro,A=self.KuromojiAnalyzer.default||self.KuromojiAnalyzer;k=new K();await k.init(new A({dictPath:'https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/dict/'}))}
 const out=[];for(const t of e.data.texts)out.push(await k.convert(t,{to:'romaji',mode:'spaced',romajiSystem:'hepburn'}));postMessage({id:e.data.id,out})}catch(err){postMessage({id:e.data.id,err:String(err)})}}`;
       kuro=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));kuro.jobs=new Map();kuro.n=0;
       kuro.onmessage=e=>{const j=kuro.jobs.get(e.data.id);if(!j)return;kuro.jobs.delete(e.data.id);e.data.err?j.no(new Error(e.data.err)):j.ok(e.data.out)};
