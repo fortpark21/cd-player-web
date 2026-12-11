@@ -5,37 +5,7 @@ const fs = require('fs');
 const BASE = 'http://localhost:8790/index.html';
 const SHOT = process.env.SHOT || '/tmp/cdshots';
 fs.mkdirSync(SHOT, { recursive: true });
-const UMD = fs.readFileSync(process.env.SUPA_UMD, 'utf8');
-const FAKE_YT = `window.YT={Player:function(id,o){const el=document.getElementById(id),f=document.createElement('iframe');f.id=id;f.src='about:blank';f.style.background='#600';el.replaceWith(f);
-  let t=0;const me=this;Object.assign(this,{setVolume(){},loadVideoById(v){me.vid=v;setTimeout(()=>o.events.onStateChange({data:1}),50)},stopVideo(){},pauseVideo(){o.events.onStateChange({data:2})},playVideo(){o.events.onStateChange({data:1})},
-  getCurrentTime(){return t+=.25},getDuration(){return 200},seekTo(){},getVideoData(){return{author:'x'}}});setTimeout(()=>o.events.onReady(),30)}};setTimeout(()=>window.onYouTubeIframeAPIReady&&onYouTubeIframeAPIReady(),10);`;
-const tracks = [1, 2, 3].map(i => ({ id: 'vid0000000' + i, title: 'Song ' + i, dur: 200, ch: 'Ch', chId: 'UC1' }));
-const LRC = { id: 77, artistName: 'YOASOBI', trackName: 'アイドル', duration: 200, syncedLyrics: '[00:00.10] 無敵の笑顔で\n[00:03.00] 荒らすメディア', plainLyrics: 'x' };
-const FAKE_USER = { id: '11111111-1111-1111-1111-111111111111', aud: 'authenticated', role: 'authenticated', email: 'tester@example.com', user_metadata: { full_name: 'Tester' }, app_metadata: { provider: 'google' } };
-function setup(page, log) {
-  return Promise.all([
-    page.route(/fonts\.(googleapis|gstatic)/, r => r.abort()),
-    page.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ body: UMD, contentType: 'application/javascript' })),
-    page.route(/cdn\.jsdelivr\.net\/npm\/(kuroshiro|pinyin)/, r => r.abort()),
-    page.route(/youtube\.com\/iframe_api/, r => r.fulfill({ body: FAKE_YT, contentType: 'application/javascript' })),
-    page.route(/i\.ytimg\.com/, r => r.abort()),
-    page.route(/mymemory/, r => { const q = new URL(r.request().url()).searchParams.get('q'); r.fulfill({ json: { responseStatus: 200, responseData: { translatedText: q.split('\n').map(x => 'แปล:' + x).join('\n') } } }); }),
-    page.route(/functions\/v1\/api/, async r => {
-      const u = new URL(r.request().url()), op = u.searchParams.get('op'); log.push('api:' + op);
-      if (op === 'disc') return r.fulfill({ json: { name: 'Test OST', kind: 'playlist', tracks, note: '', skippedLong: 0, maxSec: 360 } });
-      if (op === 'lyrics') return u.searchParams.get('id') ? r.fulfill({ json: { best: LRC, alts: [], sure: true } })
-        : r.fulfill({ json: { best: null, sure: false, guess: { artist: '', track: 'Song 1' }, alts: [{ id: 77, artist: 'YOASOBI', track: 'アイドル', dur: 200, synced: true }] } });
-      if (op === 'refresh') { const b = JSON.parse(r.request().postData()); const m = {}; b.ids.forEach(i => m[i] = { id: i, title: 'Fresh ' + i, dur: 201, ch: 'C', chId: 'U' }); return r.fulfill({ json: { tracks: m } }); }
-      r.fulfill({ status: 404, json: { error: 'x' } });
-    }),
-    page.route(/supabase\.co\/rest\/v1\/libraries/, async r => {
-      const m = r.request().method(); log.push('db:' + m);
-      if (m === 'GET') return r.fulfill({ json: [] });
-      log.upserted = JSON.parse(r.request().postData()); return r.fulfill({ status: 201, json: [] });
-    }),
-    page.route(/supabase\.co\/auth\/v1\/user/, r => r.fulfill({ json: FAKE_USER })),
-  ]);
-}
+const { setup, FAKE_USER } = require('./mock');
 const assert = (c, m) => { if (!c) { console.error('FAIL:', m); process.exitCode = 1; } else console.log('ok -', m); };
 const centerId = p => p.evaluate(() => { const r = document.querySelector('#screen').getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.id; });
 
@@ -102,5 +72,21 @@ const centerId = p => p.evaluate(() => { const r = document.querySelector('#scre
   assert((await page.textContent('#sync')).includes('✓'), 'สถานะบันทึกในบัญชี');
   await page.screenshot({ path: SHOT + '/5-logged-in.png' });
   assert(e2.length === 0, 'ไม่มี error (ล็อกอิน): ' + e2.join(' | '));
+  // อีกเครื่องลบข้อมูลในบัญชีไปแล้ว: เครื่องนี้บันทึกต่อ → ต้องไม่สร้างแถวคืน และออกจากระบบ
+  log2.wiped = true; const before = log2.filter(x => x === 'db:POST').length;
+  await page.evaluate(() => { S.discs[0].title = 'edit'; save(); }); await page.waitForTimeout(2200);
+  assert(log2.includes('db:PATCH') && log2.filter(x => x === 'db:POST').length === before, 'บันทึกครั้งต่อไปใช้ update ไม่สร้างแถวคืน');
+  assert(await page.isVisible('#login') && (await page.textContent('#msg')).includes('ถูกลบจากอีกเครื่อง'), 'แถวหาย = ออกจากระบบพร้อมบอกเหตุผล');
+  // ปุ่ม "ลบข้อมูลในบัญชี"
+  const p3 = await b.newPage({ viewport: { width: 1366, height: 860 } }); const log3 = []; await setup(p3, log3);
+  await p3.addInitScript(s => { if (window === top) localStorage.setItem('sb-brqihthjssozwfucofqm-auth-token', s); }, JSON.stringify(sess));
+  p3.on('dialog', d => d.accept());
+  await p3.goto(BASE); await p3.waitForTimeout(800);
+  if (!(await p3.isVisible('#who'))) { await p3.evaluate(u => applyUser(u, false), FAKE_USER); await p3.waitForTimeout(600); }
+  await p3.click('#fbtn'); await p3.waitForTimeout(300);
+  assert(await p3.isVisible('#wipe'), 'ล็อกอินแล้วเห็นปุ่มลบข้อมูลในบัญชี');
+  await p3.click('#wipe'); await p3.waitForTimeout(900);
+  assert(log3.includes('db:DELETE') && log3.includes('logout'), 'กดลบ = ลบแถวในฐานข้อมูล + ออกจากระบบ');
+  assert(await p3.isVisible('#login') && (await p3.textContent('#msg')).includes('ลบข้อมูลในบัญชีแล้ว'), 'กลับเป็นโหมดไม่ล็อกอินพร้อมข้อความยืนยัน');
   await b.close();
 })();

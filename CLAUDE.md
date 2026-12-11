@@ -25,5 +25,12 @@
 node test/match.test.mjs
 python3 -m http.server 8790 &   # ที่โฟลเดอร์ repo
 npm i @supabase/supabase-js@2 --prefix /tmp/sb && SUPA_UMD=/tmp/sb/node_modules/@supabase/supabase-js/dist/umd/supabase.js node test/e2e.js
+SUPA_UMD=... node test/mobile.e2e.js   # มือถือ: แตะ/ปัด/กดค้างลากด้วยนิ้วจริง (CDP), PWA, ออฟไลน์, หน้านโยบาย
 ```
-e2e จำลอง YouTube/Supabase/LRCLIB/MyMemory ทั้งหมด (ไม่ต้องต่อเน็ต) ภาพอยู่ที่ /tmp/cdshots
+e2e จำลอง YouTube/Supabase/LRCLIB/MyMemory ทั้งหมด (ไม่ต้องต่อเน็ต, ของจำลองอยู่ใน `test/mock.js`) ภาพอยู่ที่ /tmp/cdshots
+
+## มือถือ + แอป (PWA)
+- จอสัมผัส: แตะแผ่น = เล่น · ปัด = เลื่อนจอ · กดค้าง 0.3 วิ = ลาก · กดค้างนาน 0.7 วิแล้วปล่อย = เปลี่ยนชื่อ (`HOLD_MS`/`RENAME_MS`) · ถังขยะโผล่เฉพาะตอนลาก
+- มือถือเปิดแฟ้ม/เนื้อเพลง: จอวิดีโอย้ายไปบนสุดเต็มกว้าง (ตัว iframe ต้อง ≥200px ไม่นับขอบ 2px)
+- `manifest.webmanifest`, `sw.js` (เน็ตก่อน-แคชทีหลัง เฉพาะไฟล์ของเว็บเราเอง ห้ามแคชของ YouTube), `icons/` · เปลี่ยนรายการไฟล์ใน sw.js → เพิ่มเลข `CACHE`
+- `privacy.html` เขียนตามเกณฑ์ Google OAuth + YouTube API (Limited Use, ลิงก์ ToS/Privacy, การถอนสิทธิ์, การลบข้อมูล) · ปุ่ม “ลบข้อมูลในบัญชี” ในแฟ้ม = ลบแถว `libraries` + ออกจากระบบ · บันทึกครั้งต่อๆ ไปใช้ update (แถวหาย = ถูกลบจากเครื่องอื่น → ออกจากระบบ ไม่สร้างคืน)

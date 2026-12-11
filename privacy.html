@@ -2,33 +2,182 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CD Player — นโยบายความเป็นส่วนตัว / Privacy Policy</title>
-<style>body{font:15px/1.7 system-ui,'Noto Sans Thai',sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1d2330}h1{font-size:24px}h2{font-size:18px;margin-top:28px}a{color:#3d5bff}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>นโยบายความเป็นส่วนตัว · Privacy Policy — CD Player</title>
+<meta name="description" content="นโยบายความเป็นส่วนตัวของ CD Player: ข้อมูลที่เก็บ วิธีใช้ การลบข้อมูล และการใช้ YouTube API Services / Privacy Policy for CD Player.">
+<meta name="theme-color" content="#0a0c12">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#3d7bff;--disp:'Barlow Condensed','Noto Sans Thai',Impact,sans-serif;--body:'Noto Sans Thai',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#1b2233,#0a0c12 70%) fixed #0a0c12;color:#dfe5ef;font:400 16px/1.75 var(--body);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:#8fb4ff;text-underline-offset:3px}a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:68ch;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{width:44px;height:44px;border-radius:11px}
+.top a.back{font:italic 800 22px var(--disp);letter-spacing:.06em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.lang{margin-left:auto;display:flex;gap:6px}
+.lang a{font-size:13px;text-decoration:none;background:#ffffff12;border:1px solid #ffffff22;border-radius:20px;padding:4px 12px;color:#c8cfdb}
+h1{font:italic 800 clamp(34px,7vw,48px)/1.05 var(--disp);margin:34px 0 6px;color:#fff;text-shadow:0 0 22px #3d7bff66}
+.date{color:#8a95a8;font-size:14px;margin:0 0 8px}
+.lead{color:#c8cfdb}
+h2{font:italic 800 24px/1.2 var(--disp);letter-spacing:.02em;color:#fff;margin:38px 0 10px;padding-left:12px;border-left:4px solid var(--acc)}
+h3{font-size:16px;margin:20px 0 4px;color:#fff}
+p,li{color:#c8cfdb}
+ul{padding-left:1.2em}li{margin:5px 0}
+b{color:#fff;font-weight:600}
+.box{background:#ffffff0a;border:1px solid #ffffff1c;border-radius:14px;padding:14px 18px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #ffffff1a}
+th{color:#fff;font-weight:600}
+td{color:#c8cfdb}
+.split{margin:56px 0 0;border:0;border-top:1px dashed #ffffff2e}
+footer{margin-top:40px;font-size:14px;color:#8a95a8}
+@media(max-width:560px){table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid #ffffff1a;padding:6px 0}td{border:0;padding:2px 0}td:first-child{color:#fff;font-weight:600}}
+</style>
 </head>
 <body>
-<h1>นโยบายความเป็นส่วนตัว (Privacy Policy)</h1>
-<p>อัปเดตล่าสุด: 10 ธันวาคม 2026</p>
+<div class="wrap">
+<div class="top">
+  <a class="back" href="./"><img src="icons/icon-192.png" alt="">CD PLAYER</a>
+  <nav class="lang" aria-label="ภาษา / Language"><a href="#th" lang="th">ภาษาไทย</a><a href="#en" lang="en">English</a></nav>
+</div>
 
-<h2>ข้อมูลที่เก็บ</h2>
+<article id="th" lang="th">
+<h1>นโยบายความเป็นส่วนตัว</h1>
+<p class="date">มีผลตั้งแต่ 11 ธันวาคม 2026</p>
+<p class="lead">CD Player (<a href="https://fortpark21.github.io/cd-player-web/">fortpark21.github.io/cd-player-web</a>) เป็นเว็บแอปเล่นเพลงผ่าน YouTube ที่พัฒนาโดยนักพัฒนาอิสระ หน้านี้อธิบายว่าเราเก็บข้อมูลอะไร ใช้ทำอะไร และคุณลบข้อมูลได้อย่างไร ใช้กับทั้งหน้าเว็บและแอปที่ติดตั้งลงมือถือ</p>
+
+<h2>ข้อมูลที่เราได้รับจาก Google</h2>
+<p>เมื่อคุณกด “เข้าสู่ระบบด้วย Google” เราขอสิทธิ์พื้นฐานเท่านั้น (openid, email, profile) และได้รับ:</p>
 <ul>
-  <li><b>ไม่ล็อกอิน:</b> คลังแผ่น แฟ้ม และการตั้งค่าเก็บอยู่ในเบราว์เซอร์ของคุณเท่านั้น (localStorage) เราไม่ได้รับข้อมูลนี้</li>
-  <li><b>ล็อกอินด้วย Google:</b> เราได้รับชื่อ อีเมล และรูปโปรไฟล์จาก Google เพื่อระบุบัญชี และเก็บคลังแผ่นของคุณ (รหัสวิดีโอ ชื่อเพลง แฟ้ม) ไว้ในฐานข้อมูล Supabase ซึ่งเข้าถึงได้เฉพาะบัญชีของคุณ</li>
-  <li>เมื่อค้นหาเพลงหรือเนื้อเพลง คำค้นจะถูกส่งไปที่เซิร์ฟเวอร์ของเราเพื่อถาม YouTube Data API และ LRCLIB ผลลัพธ์ถูกแคชไว้ไม่เกิน 25 วัน และบันทึกหมายเลข IP ชั่วคราวเพื่อจำกัดการใช้งานเกินควร</li>
-  <li>คำแปลเนื้อเพลงทำในเบราว์เซอร์ของคุณ (ตัวแปลของ Chrome หรือส่งข้อความเนื้อเพลงไปที่ MyMemory)</li>
+  <li><b>ชื่อ</b> และ <b>รูปโปรไฟล์</b> ของบัญชี Google เพื่อแสดงว่าคุณล็อกอินอยู่</li>
+  <li><b>อีเมล</b> และ <b>รหัสบัญชี Google</b> เพื่อระบุว่าคลังเพลงเป็นของบัญชีไหน</li>
+</ul>
+<p>เราไม่ขอสิทธิ์เข้าบัญชี YouTube, Gmail, Drive, รายชื่อติดต่อ หรือข้อมูลอื่นของ Google และไม่โพสต์อะไรในนามคุณ</p>
+
+<h2>ข้อมูลอื่นที่เก็บ</h2>
+<table>
+  <thead><tr><th>ข้อมูล</th><th>เก็บที่ไหน</th><th>ใช้ทำอะไร</th></tr></thead>
+  <tbody>
+    <tr><td>คลังแผ่น: รหัสวิดีโอ YouTube ชื่อเพลง ความยาว ชื่อช่อง แฟ้ม playlist การตั้งค่าเนื้อเพลง</td><td>ไม่ล็อกอิน: ในเบราว์เซอร์ของคุณ (localStorage) เท่านั้น · ล็อกอิน: ฐานข้อมูล Supabase ที่อ่านได้เฉพาะบัญชีของคุณ</td><td>แสดงและซิงก์คลังเพลงของคุณทุกเครื่อง</td></tr>
+    <tr><td>โทเคนการล็อกอิน</td><td>ในเบราว์เซอร์ของคุณ</td><td>จำว่าคุณล็อกอินอยู่</td></tr>
+    <tr><td>คำค้นเพลง/เนื้อเพลง</td><td>แคชบนเซิร์ฟเวอร์ ไม่ผูกกับบัญชี ไม่เกิน 25 วัน</td><td>ถาม YouTube Data API และ LRCLIB แล้วเก็บผลไว้ใช้ซ้ำ</td></tr>
+    <tr><td>หมายเลข IP</td><td>บนเซิร์ฟเวอร์ชั่วคราว ถูกลบอัตโนมัติ</td><td>กันการเรียกใช้เกินควร (rate limit) เท่านั้น</td></tr>
+  </tbody>
+</table>
+<p>เราไม่ใช้คุกกี้ติดตาม ไม่มีโฆษณาของเราเอง และไม่ใช้ระบบวิเคราะห์ผู้ใช้ (analytics)</p>
+
+<h2>เราใช้ข้อมูลอย่างไร</h2>
+<ul>
+  <li>ใช้เพื่อให้แอปทำงานตามที่คุณเห็นเท่านั้น: ล็อกอิน แสดงชื่อ และเก็บ/ซิงก์คลังเพลง</li>
+  <li><b>ไม่ขาย ไม่ให้เช่า ไม่แลกเปลี่ยน</b> ข้อมูลของคุณกับใคร และไม่ใช้เพื่อโฆษณา</li>
+  <li>ไม่ใช้ข้อมูลจาก Google เพื่อฝึกโมเดล AI หรือแมชชีนเลิร์นนิง</li>
+  <li>ไม่มีคนอ่านข้อมูลของคุณ ยกเว้นคุณขอให้ช่วย (เช่น ขอลบบัญชี) ต้องทำตามกฎหมาย หรือเพื่อความปลอดภัย</li>
+</ul>
+<div class="box">การใช้และการส่งต่อข้อมูลที่ได้รับจาก Google API ของ CD Player เป็นไปตาม <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> รวมถึงข้อกำหนด Limited Use</div>
+
+<h2>บริการภายนอกที่เกี่ยวข้อง</h2>
+<ul>
+  <li><b>Supabase</b> — ระบบล็อกอินและฐานข้อมูล (เซิร์ฟเวอร์สิงคโปร์)</li>
+  <li><b>Google</b> — ระบบล็อกอินด้วยบัญชี Google</li>
+  <li><b>YouTube</b> — ตัวเล่นวิดีโอทางการ ซึ่งอาจเก็บคุกกี้และแสดงโฆษณาตามนโยบายของ Google</li>
+  <li><b>LRCLIB</b> — ฐานข้อมูลเนื้อเพลง · <b>MyMemory</b> — แปลเนื้อเพลง (ส่งเฉพาะข้อความเนื้อเพลง เมื่อเบราว์เซอร์ไม่มีตัวแปลในตัว)</li>
+  <li><b>GitHub Pages</b>, <b>jsDelivr</b>, <b>Google Fonts</b> — โฮสต์หน้าเว็บ โค้ด และฟอนต์ (เห็นหมายเลข IP ตอนโหลดไฟล์ตามปกติของเว็บ)</li>
 </ul>
 
-<h2>YouTube</h2>
-<p>เว็บนี้ใช้ <b>YouTube API Services</b> การใช้งานถือว่าคุณยอมรับ <a href="https://www.youtube.com/t/terms">ข้อกำหนดในการให้บริการของ YouTube</a> และข้อมูลที่ YouTube/Google เก็บเป็นไปตาม <a href="https://policies.google.com/privacy">นโยบายความเป็นส่วนตัวของ Google</a>
-เราไม่ได้ขอสิทธิ์เข้าถึงบัญชี YouTube ของคุณ เพลงเล่นผ่านตัวเล่นทางการของ YouTube (มีโฆษณาตามปกติ)</p>
+<h2>YouTube API Services</h2>
+<p>CD Player ใช้ <b>YouTube API Services</b> การใช้งานแอปนี้ถือว่าคุณยอมรับ <a href="https://www.youtube.com/t/terms">ข้อกำหนดในการให้บริการของ YouTube</a> ข้อมูลที่ YouTube และ Google เก็บเป็นไปตาม <a href="https://policies.google.com/privacy">นโยบายความเป็นส่วนตัวของ Google</a> ข้อมูลวิดีโอในคลังของคุณจะถูกอัปเดตจาก YouTube ทุก 25 วัน</p>
 
-<h2>การลบข้อมูล</h2>
-<p>ข้อมูลในเครื่อง: ล้างข้อมูลเว็บไซต์ในเบราว์เซอร์ · ข้อมูลในบัญชี: ลบแผ่นทั้งหมดในแอป หรือแจ้งผ่าน <a href="https://github.com/fortpark21/cd-player-web/issues">GitHub Issues</a> เพื่อลบบัญชี
-คุณยังถอนสิทธิ์การเข้าถึงได้ที่ <a href="https://myaccount.google.com/permissions">หน้าการเชื่อมต่อของบัญชี Google</a></p>
+<h2>การเก็บรักษาและการลบข้อมูล</h2>
+<ul>
+  <li>คลังเพลงในบัญชีเก็บไว้จนกว่าคุณจะลบ: เปิด <b>แฟ้มเก็บ CD → ลบข้อมูลในบัญชี</b> ระบบจะลบคลังเพลงในบัญชีทันทีและออกจากระบบ</li>
+  <li>ต้องการลบบัญชีทั้งหมด (ชื่อและอีเมล) แจ้งที่ <a href="https://github.com/fortpark21/cd-player-web/issues">GitHub Issues</a> เราจะลบภายใน 30 วัน</li>
+  <li>ข้อมูลในเครื่อง: ล้างข้อมูลเว็บไซต์ในการตั้งค่าเบราว์เซอร์ หรือถอนการติดตั้งแอป</li>
+  <li>ยกเลิกสิทธิ์ที่ให้ CD Player ได้ทุกเมื่อที่ <a href="https://myaccount.google.com/connections">การเชื่อมต่อของบัญชี Google</a> หรือ <a href="https://security.google.com/settings/security/permissions">การตั้งค่าความปลอดภัยของ Google</a></li>
+</ul>
 
-<h2>English summary</h2>
-<p>Guest data stays in your browser. If you sign in with Google we store your name, email, avatar and your library (YouTube video IDs, titles, folders) in Supabase, readable only by your account. Searches go through our server to the YouTube Data API and LRCLIB; results are cached for at most 25 days and IP addresses are used briefly for rate limiting.
-This site uses YouTube API Services: by using it you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Revoke access any time at <a href="https://security.google.com/settings/security/permissions">Google security settings</a>. Contact: <a href="https://github.com/fortpark21/cd-player-web/issues">GitHub Issues</a>.</p>
-<p><a href="./">← กลับไปที่ CD Player</a></p>
+<h2>ความปลอดภัย</h2>
+<p>ข้อมูลทั้งหมดส่งผ่าน HTTPS ฐานข้อมูลเปิดสิทธิ์ระดับแถว (Row Level Security) ให้แต่ละบัญชีอ่านและแก้ได้เฉพาะคลังของตัวเอง กุญแจ YouTube API เก็บบนเซิร์ฟเวอร์ ไม่อยู่ในหน้าเว็บ</p>
+
+<h2>เด็ก</h2>
+<p>CD Player ไม่ได้ออกแบบมาสำหรับเด็กอายุต่ำกว่า 13 ปี และเราไม่ตั้งใจเก็บข้อมูลของเด็ก</p>
+
+<h2>การเปลี่ยนแปลงและการติดต่อ</h2>
+<p>ถ้าเราเปลี่ยนนโยบายนี้ จะอัปเดตวันที่ด้านบน ถ้าเปลี่ยนวิธีใช้ข้อมูลจาก Google จะขอความยินยอมจากคุณก่อน ติดต่อหรือส่งคำขอเรื่องข้อมูลได้ที่ <a href="https://github.com/fortpark21/cd-player-web/issues">GitHub Issues</a></p>
+</article>
+
+<hr class="split">
+
+<article id="en" lang="en">
+<h1>Privacy Policy</h1>
+<p class="date">Effective December 11, 2026</p>
+<p class="lead">CD Player (<a href="https://fortpark21.github.io/cd-player-web/">fortpark21.github.io/cd-player-web</a>) is a web app, built by an independent developer, that plays music through YouTube. This policy explains what data we collect, how we use it and how you can delete it. It covers both the website and the app installed on your phone.</p>
+
+<h2>Data we receive from Google</h2>
+<p>When you choose “Sign in with Google”, we request only the basic scopes (openid, email, profile) and receive:</p>
+<ul>
+  <li>Your <b>name</b> and <b>profile picture</b>, to show that you are signed in.</li>
+  <li>Your <b>email address</b> and <b>Google account ID</b>, to know which library belongs to you.</li>
+</ul>
+<p>We do not request access to your YouTube account, Gmail, Drive, contacts or any other Google data, and we never post on your behalf.</p>
+
+<h2>Other data we store</h2>
+<table>
+  <thead><tr><th>Data</th><th>Where</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Your library: YouTube video IDs, titles, durations, channel names, folders, playlists, lyric settings</td><td>Signed out: only in your browser (localStorage). Signed in: a Supabase database readable only by your account</td><td>Show and sync your library across devices</td></tr>
+    <tr><td>Sign-in token</td><td>Your browser</td><td>Keep you signed in</td></tr>
+    <tr><td>Music and lyric searches</td><td>Server cache, not linked to your account, at most 25 days</td><td>Query the YouTube Data API and LRCLIB and reuse the results</td></tr>
+    <tr><td>IP address</td><td>Server, temporarily, deleted automatically</td><td>Rate limiting only</td></tr>
+  </tbody>
+</table>
+<p>We use no tracking cookies, run no ads of our own and use no analytics.</p>
+
+<h2>How we use data</h2>
+<ul>
+  <li>Only to provide the features you see: signing in, showing your name, and storing and syncing your library.</li>
+  <li>We <b>do not sell, rent or trade</b> your data, and do not use it for advertising.</li>
+  <li>We do not use Google user data to develop, improve or train AI or machine-learning models.</li>
+  <li>No person reads your data unless you ask for help (for example to delete your account), it is required by law, or it is needed for security.</li>
+</ul>
+<div class="box">CD Player’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</div>
+
+<h2>Service providers</h2>
+<ul>
+  <li><b>Supabase</b>: sign-in and database (Singapore region).</li>
+  <li><b>Google</b>: Google sign-in.</li>
+  <li><b>YouTube</b>: the official video player, which may set cookies and show ads under Google’s policies.</li>
+  <li><b>LRCLIB</b>: lyrics. <b>MyMemory</b>: lyric translation (only the lyric text is sent, when your browser has no built-in translator).</li>
+  <li><b>GitHub Pages</b>, <b>jsDelivr</b>, <b>Google Fonts</b>: host the page, code and fonts, and see your IP address when files load, as any website does.</li>
+</ul>
+
+<h2>YouTube API Services</h2>
+<p>CD Player uses <b>YouTube API Services</b>. By using CD Player you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Data collected by YouTube and Google is governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Video information in your library is refreshed from YouTube every 25 days.</p>
+
+<h2>Retention and deletion</h2>
+<ul>
+  <li>Your library is kept until you delete it. Open <b>CD folders → Delete my account data</b> to delete your library immediately and sign out.</li>
+  <li>To delete your whole account (name and email), open a request on <a href="https://github.com/fortpark21/cd-player-web/issues">GitHub Issues</a>. We delete it within 30 days.</li>
+  <li>Data on your device: clear site data in your browser settings or uninstall the app.</li>
+  <li>Revoke CD Player’s access at any time at <a href="https://myaccount.google.com/connections">Google account connections</a> or <a href="https://security.google.com/settings/security/permissions">Google security settings</a>.</li>
+</ul>
+
+<h2>Security</h2>
+<p>All data travels over HTTPS. The database uses Row Level Security so each account can only read and change its own library. The YouTube API key is kept on the server, never in the page.</p>
+
+<h2>Children</h2>
+<p>CD Player is not directed to children under 13, and we do not knowingly collect their data.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes we will update the date above. If we change how we use Google user data, we will ask for your consent first. Send questions or data requests through <a href="https://github.com/fortpark21/cd-player-web/issues">GitHub Issues</a>.</p>
+</article>
+
+<footer><a href="./">← กลับไปที่ CD Player / Back to CD Player</a></footer>
+</div>
 </body>
 </html>
