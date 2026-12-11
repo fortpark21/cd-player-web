@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CD Player</title>
+<title>DiscBinder</title>
 <meta name="theme-color" content="#0a0c12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="CD Player">
+<meta name="apple-mobile-web-app-title" content="DiscBinder">
 <meta name="description" content="เครื่องเล่น CD ในเบราว์เซอร์ เล่นเพลงผ่าน YouTube จัดแผ่นใส่แฟ้ม พร้อมเนื้อเพลงคาราโอเกะ">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
@@ -255,6 +255,28 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-left:calc(20px +
 @media(max-width:700px){body.dropen.hasdisc:not(.lyopen) .screen{left:0!important;right:0;top:var(--hh,64px)!important;bottom:auto;width:100vw!important;height:204px;border-radius:0;z-index:45}
   body.dropen.hasdisc #drawer{top:calc(var(--hh,64px) + 204px)}}
 #inst[hidden]{display:none}
+/* ---------- ครั้งแรก: บทสอนใช้งาน ---------- */
+#onb{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,460px);justify-content:center;align-content:center;padding:16px;background:#05070bcc;backdrop-filter:blur(3px)}
+.onbcard{min-width:0;border-radius:26px;padding:22px 22px 18px;background:linear-gradient(165deg,#2b303c,#151820 50%,#0e1016);
+  box-shadow:inset 0 1px 0 #ffffff30,inset 0 0 0 1px #ffffff12,0 40px 80px #000d}
+.onbdisc{width:84px;margin:-62px auto 8px;filter:drop-shadow(0 10px 14px #000c)}
+.onbdisc .spin{animation:spin 6s linear infinite}
+.onbcard h2{font:italic 800 30px/1.05 var(--disp);color:#fff;text-align:center;margin-bottom:8px}
+.onbcard p{color:#aab3c4;text-align:center;font-size:14px;margin-bottom:14px}
+#onbf{display:flex;gap:8px}
+#onbq{flex:1;min-width:0;background:#0009;border:1px solid #ffffff2e;border-radius:12px;padding:11px 14px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 6px}
+.chips button{background:#ffffff10;border:1px solid #ffffff22;border-radius:20px;padding:6px 13px;font-size:13px;color:#dfe5ef}
+.chips button:hover{background:#ffffff22}
+.onberr{color:#ff9d9d;font-size:13px;margin:8px 0 0;text-align:center}.onberr:empty{display:none}
+.onblog{margin:12px 0 0!important;font-size:13px!important}.onblog button{color:#8fb4ff;text-decoration:underline;text-underline-offset:3px}
+.onbskip{display:block;margin:10px auto 0;color:#7d8798;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#tip{position:fixed;z-index:58;max-width:min(300px,calc(100vw - 24px));padding:11px 14px;border-radius:14px;background:var(--acc);color:#fff;font-size:14px;font-weight:600;line-height:1.45;
+  box-shadow:0 14px 30px #000b;pointer-events:none}
+#tip::before{content:"";position:absolute;left:var(--ax,24px);width:14px;height:14px;background:inherit;transform:rotate(45deg);top:-6px}
+#tip.up::before{top:auto;bottom:-6px}
+#tip button{pointer-events:auto;display:block;margin:8px 0 0 auto;background:#0003;border-radius:8px;padding:4px 12px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.onbdisc .spin{animation:none}}
 .inshow{display:flex;gap:10px;align-items:flex-start;margin-top:6px;color:#c8cfdb;font-size:13px}
 .inshow svg{flex:none;width:22px;height:22px;fill:var(--acc)}
 </style>
@@ -262,7 +284,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-left:calc(20px +
 <body>
 <header>
   <button class="btn ghost" id="fbtn" aria-expanded="false">📁 แฟ้มเก็บ CD</button>
-  <h1>CD PLAYER</h1>
+  <h1>DISCBINDER</h1>
   <form id="add"><input id="q" placeholder="ชื่อเกม/อนิเมะ/หนัง/ซีรีย์ หรือ URL YouTube" aria-label="เพิ่มแผ่น" autocomplete="off"><button class="btn" id="go">ค้นหา+เพิ่มเพลง</button></form>
   <div id="auth"><span id="sync"></span><button class="gbtn" id="login" hidden><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>เข้าสู่ระบบ<span class="gtxt">ด้วย Google</span></button>
     <button class="who" id="who" hidden title="กดเพื่อออกจากระบบ"><i></i><span></span></button></div>
@@ -319,10 +341,21 @@ header{padding-top:calc(8px + env(safe-area-inset-top));padding-left:calc(20px +
   <div id="lalts" class="lalts"></div>
   <div id="lbody"></div>
 </aside>
-<dialog id="iosInst"><h3>ติดตั้ง CD Player</h3><p>บน iPhone/iPad (Safari):</p>
+<dialog id="iosInst"><h3>ติดตั้ง DiscBinder</h3><p>บน iPhone/iPad (Safari):</p>
   <div class="inshow"><svg viewBox="0 0 24 24"><path d="M12 2 7.5 6.5l1.4 1.4L11 5.8V15h2V5.8l2.1 2.1 1.4-1.4zM5 10v10h14V10h-3v2h1v6H7v-6h1v-2z"/></svg><span>1. กดปุ่ม “แชร์” ที่แถบล่างของ Safari</span></div>
   <div class="inshow"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zm2 2v12h12V6zm5 2h2v3h3v2h-3v3h-2v-3H8v-2h3z"/></svg><span>2. เลือก “เพิ่มไปยังหน้าจอโฮม” แล้วกด “เพิ่ม”</span></div>
   <div class="dlgrow"><button class="btn" onclick="this.closest('dialog').close()">เข้าใจแล้ว</button></div></dialog>
+<div id="onb" hidden role="dialog" aria-modal="true" aria-labelledby="onbt"><div class="onbcard">
+  <div class="onbdisc" id="onbdisc"></div>
+  <h2 id="onbt">ชอบเพลงจากเรื่องไหน?</h2>
+  <p>พิมพ์ชื่อเกม อนิเมะ หนัง หรือซีรีส์ แล้วเราจะทำแผ่น CD เพลงประกอบเรื่องนั้นให้ทั้งแฟ้ม</p>
+  <form id="onbf"><input id="onbq" placeholder="เช่น Your Name, Final Fantasy" aria-label="ชื่อเกม อนิเมะ หนัง หรือซีรีส์" autocomplete="off"><button class="btn" id="onbgo">ทำแผ่นให้ฉัน</button></form>
+  <div class="chips" id="chips"></div>
+  <p class="onberr" id="onberr" role="alert"></p>
+  <button class="onbskip" id="onbskip">ข้ามไปก่อน</button>
+  <p class="onblog" id="onblog">มีบัญชีอยู่แล้ว? <button type="button" id="onblogin">เข้าสู่ระบบด้วย Google</button></p>
+</div></div>
+<div id="tip" hidden role="status"><span></span><button>เข้าใจแล้ว</button></div>
 <div class="screen" id="screen"><span class="scrtag">VIDEO</span><div id="yt"></div></div>
 <footer class="legal">เล่นเพลงผ่าน <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube</a> (ใช้งานถือว่ายอมรับข้อกำหนดของ YouTube) · เนื้อเพลงจาก <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a> · <a href="privacy.html">ความเป็นส่วนตัว</a></footer>
 
@@ -403,6 +436,7 @@ function pileEl(st){   // กองแผ่น = playlist: แผ่นแร�
   l.innerHTML=`<button class="pplay" aria-label="เล่นทั้งกอง">▶</button><span>${esc(st.name||'Playlist')} · ${ds.length}</span>`;el.appendChild(l);return el;
 }
 function render(){
+  requestAnimationFrame(()=>{if(tipEl&&!tipEl.isConnected&&onbGet()==='play')pointAtFirstDisc()});   // แฟ้มถูกวาดใหม่ → ชี้แผ่นใหม่
   document.querySelectorAll('.desk>.disc,.desk>.pile').forEach(e=>e.remove());
   S.discs.filter(d=>d.loc==='desk').forEach(d=>{const el=discEl(d);el.dataset.drop='disc';el.style.left=d.x*100+'%';el.style.top=d.y*100+'%';$('#desk').appendChild(el)});
   S.stacks.forEach(st=>$('#desk').appendChild(pileEl(st)));
@@ -460,7 +494,7 @@ function ui(){
   $('#trk').textContent=d?`${String(q.findIndex(x=>x.id===cur)+1).padStart(2,'0')}/${String(q.length).padStart(2,'0')}`:'--/--';
   $('#play').innerHTML=state==='playing'?ICON.pause:ICON.play;
   $('#player').classList.toggle('hasdisc',!!d);document.body.classList.toggle('hasdisc',!!d);document.body.classList.toggle('float',lyOpen||isOpen());placeScreen();
-  $('#slotDisc').classList.toggle('on',!!cur&&on&&(state==='playing'||state==='loading'));$('#player').classList.toggle('playing',state==='playing');
+  $('#slotDisc').classList.toggle('on',!!cur&&on&&(state==='playing'||state==='loading'));if(typeof onbStep==='function')onbStep();$('#player').classList.toggle('playing',state==='playing');
   if(state==='stopped'){$('#seek').value=0;$('#t1').textContent='0:00';$('#t2').textContent=d?fmt(d.dur):'0:00'}
 }
 setInterval(()=>{if(!ytReady||!cur||(state!=='playing'&&state!=='paused'))return;
@@ -711,7 +745,10 @@ async function loadCloud(firstLogin){
   if(error)throw error;
   const guest=firstLogin?readLocal('cdp2'):null;
   let lib=data?migrate(data.data,null):migrate(readLocal(LKEY())||{},null),note='';cloudAt=data?.updated_at||null;
-  if(guest&&hasData(guest)){const g=migrate(guest,null),n=mergeInto(lib,g);
+  const g0=guest&&migrate(guest,null);
+  if(g0&&data){const st=new Set(g0.folders.filter(f=>f.starter).map(f=>f.id));   // บัญชีเดิมมีของอยู่แล้ว: ไม่ยัดแผ่นเริ่มต้นเข้าไป
+    g0.folders=g0.folders.filter(f=>!st.has(f.id));g0.discs=g0.discs.filter(d=>!st.has(d.loc))}
+  if(g0&&hasData(g0)){const g=g0,n=mergeInto(lib,g);
     if(n.nd||n.nf)note=`ย้ายแผ่นจากเครื่องนี้เข้าบัญชีแล้ว ${n.nd} แผ่น ${n.nf} แฟ้ม`;
     try{localStorage.removeItem('cdp2')}catch{}}
   return {lib,note,fresh:!data||!!note};
@@ -726,8 +763,10 @@ async function applyUser(user,firstLogin){
     catch(e){console.error(e);S=migrate(readLocal(LKEY())||{},null);loaded=true;syncTxt('⚠ โหลดจากบัญชีไม่สำเร็จ ใช้ข้อมูลในเครื่องไปก่อน')}
   }else{S=migrate(readLocal('cdp2')||{},readLocal('cdp.discs'));loaded=true;save()}
   showAuth();render();ui();refreshMeta();
+  const empty=!S.discs.length&&!S.folders.length,o=onbGet();
+  if(empty&&(!o||o==='search')&&!afterMsg){onbOpen();return}     // ผู้ใช้ใหม่: เปิดบทสอนใช้งาน
   if(afterMsg){$('#msg').textContent=afterMsg;afterMsg=''}
-  else if(!S.discs.length&&!S.folders.length)$('#msg').textContent='พิมพ์ชื่อเกม/อนิเมะ/หนัง/ซีรีย์ในช่องค้นหา แล้วกด “ค้นหา+เพิ่มเพลง” เพื่อสร้างแผ่นชุดแรก';
+  else if(empty)$('#msg').textContent='พิมพ์ชื่อเกม/อนิเมะ/หนัง/ซีรีย์ในช่องค้นหา แล้วกด “ค้นหา+เพิ่มเพลง” เพื่อสร้างแผ่นชุดแรก';
 }
 async function pullIfNewer(){   // กลับมาที่แท็บ: ถ้าเครื่องอื่นบันทึกใหม่กว่า ให้ดึงมา
   if(!USER||dirty||!loaded)return;
@@ -788,34 +827,42 @@ async function boot(){
 const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
 $('#add').onsubmit=async e=>{
   e.preventDefault();const q=$('#q').value.trim();if(!q)return;
-  const list=q.match(/[?&]list=([\w-]+)/),key=list?'pl:'+list[1]:norm(q);
+  $('#go').disabled=true;await addFromQuery(q);$('#go').disabled=false;
+};
+/* ค้นหาแล้วสร้าง/เติมแฟ้ม · quiet = เพิ่มเงียบๆ (แผ่นเริ่มต้น) ไม่เปิดแฟ้ม ไม่แตะข้อความ ไม่ล้างช่องค้นหา */
+async function addFromQuery(q,quiet){
+  const lib=S,list=q.match(/[?&]list=([\w-]+)/),key=list?'pl:'+list[1]:norm(q);
+  const say=t=>{if(!quiet)$('#msg').textContent=t};
   let f=S.folders.find(x=>x.key===key||(!list&&norm(x.name)===key));       // เคยค้นชื่อนี้แล้ว → ใช้แฟ้มเดิม
-  $('#go').disabled=true;$('#msg').textContent=f?'กำลังหาเพลงใหม่ที่ยังไม่มี…':'กำลังค้นหาเพลงจาก YouTube…';
+  if(quiet&&f)return f;
+  say(f?'กำลังหาเพลงใหม่ที่ยังไม่มี…':'กำลังค้นหาเพลงจาก YouTube…');
   try{
     const j=await api('disc',{q,deep:f&&!list?'1':''});if(j.maxSec)maxSec=j.maxSec;
+    if(S!==lib){say('');return null}      // ระหว่างรอ สลับบัญชีไปแล้ว: ไม่ใส่ของลงคลังอื่น
+    if(quiet&&!f)f=S.folders.find(x=>x.key===key);
     const have=new Map(S.discs.map(d=>[d.vid,d])),news=[];let skipped=0;
     j.tracks.forEach(t=>{const ex=have.get(t.id);
       if(ex){skipped++;if(!ex.chId&&t.chId){ex.ch=t.ch;ex.chId=t.chId}}      // มีแล้ว: ไม่เพิ่ม (แค่เติมข้อมูลช่องถ้ายังไม่มี)
       else{news.push(t);have.set(t.id,{})}});
     const mk=t=>({id:uid(),vid:t.id,title:t.title,dur:t.dur,ch:t.ch,chId:t.chId,loc:'desk',t:Date.now()});
-    if(!news.length){$('#msg').textContent=j.kind==='video'?'มีแผ่นนี้อยู่แล้ว':`ไม่มีเพลงใหม่ (มีครบทั้ง ${skipped} เพลงแล้ว)`}
-    else if(j.kind==='video'){const d=mk(news[0]);randomPos(d);S.discs.push(d);$('#msg').textContent=`เพิ่มแผ่น “${d.title}” แล้ว`+(j.note?` (${j.note})`:'')}
+    if(!news.length){say(j.kind==='video'?'มีแผ่นนี้อยู่แล้ว':`ไม่มีเพลงใหม่ (มีครบทั้ง ${skipped} เพลงแล้ว)`)}
+    else if(j.kind==='video'){const d=mk(news[0]);randomPos(d);S.discs.push(d);say(`เพิ่มแผ่น “${d.title}” แล้ว`+(j.note?` (${j.note})`:''))}
     else{
-      const had=!!f;if(!f)f=newFolder(j.name);f.key=key;
+      const had=!!f;if(!f){f=newFolder(j.name);if(quiet)f.starter=1}f.key=key;
       news.forEach(t=>{const d=mk(t);d.loc=f.id;S.discs.push(d)});
-      openF=f.id;pg[f.id]=Math.floor((S.discs.filter(d=>d.loc===f.id).length-1)/PER);openDrawer(true);
-      $('#msg').textContent=had?`เพิ่ม ${news.length} เพลงใหม่ในแฟ้ม “${f.name}” (ข้าม ${skipped} เพลงที่มีอยู่แล้ว)`:`สร้างแฟ้ม “${f.name}” พร้อม ${news.length} แผ่นแล้ว${skipped?` (ข้าม ${skipped} เพลงที่มีอยู่ในคลังแล้ว)`:''}`;
+      if(!quiet){openF=f.id;pg[f.id]=Math.floor((S.discs.filter(d=>d.loc===f.id).length-1)/PER);openDrawer(true)}
+      say(had?`เพิ่ม ${news.length} เพลงใหม่ในแฟ้ม “${f.name}” (ข้าม ${skipped} เพลงที่มีอยู่แล้ว)`:`สร้างแฟ้ม “${f.name}” พร้อม ${news.length} แผ่นแล้ว${skipped?` (ข้าม ${skipped} เพลงที่มีอยู่ในคลังแล้ว)`:''}`);
     }
-    $('#q').value='';save();render();
-    if(j.skippedLong)$('#msg').textContent+=` · ตัดเพลงยาวเกิน ${Math.round(maxSec/60)} นาทีออก ${j.skippedLong} เพลง`;
-  }catch(err){$('#msg').textContent=err.message}
-  $('#go').disabled=false;
-};
+    if(!quiet)$('#q').value='';save();render();
+    if(j.skippedLong&&!quiet)$('#msg').textContent+=` · ตัดเพลงยาวเกิน ${Math.round(maxSec/60)} นาทีออก ${j.skippedLong} เพลง`;
+    return f||true;
+  }catch(err){if(quiet)console.warn('starter',err);else $('#msg').textContent=err.message;return null}
+}
 /* ---------- เนื้อเพลง + คาราโอเกะ ---------- */
 const LP=Object.assign({rom:true,tr:true,size:20},(()=>{try{return JSON.parse(localStorage.getItem('cdp.lyp'))||{}}catch{return{}}})());
 const lsave=()=>{try{localStorage.setItem('cdp.lyp',JSON.stringify(LP))}catch{}};
 let lyOpen=false,LY={vid:null,data:null,idx:-1,busy:false,msg:''},lyUser=0,lastTick=0;
-function setLyrics(v){lyOpen=v;$('#lyr').classList.toggle('open',v);document.body.classList.toggle('lyopen',v);$('#lyb').classList.toggle('on',v);document.body.classList.toggle('float',v||isOpen());if(v){LY.vid=null;syncLyrics()}}
+function setLyrics(v){lyOpen=v;$('#lyr').classList.toggle('open',v);document.body.classList.toggle('lyopen',v);$('#lyb').classList.toggle('on',v);document.body.classList.toggle('float',v||isOpen());if(v){LY.vid=null;syncLyrics()}if(typeof onbStep==='function')onbStep()}
 function syncLyrics(){
   if(!lyOpen)return;const d=disc(cur);
   if(!d){LY={vid:null,data:null,idx:-1,busy:false,msg:''};renderLyrics();return}
@@ -961,13 +1008,67 @@ $('#lalts').onclick=e=>{const b=e.target.closest('button[data-id]'),d=disc(cur);
 $('#lbody').addEventListener('wheel',()=>lyUser=Date.now(),{passive:true});$('#lbody').addEventListener('touchmove',()=>lyUser=Date.now(),{passive:true});
 $('#lbody').onclick=e=>{const l=e.target.closest('.ll'),d=disc(cur);if(!l||!d||!LY.data||!LY.data.synced||!ytReady)return;yt.seekTo(Math.max(0,LY.data.lines[+l.dataset.i].t-(d.lo||0)),true);lyUser=0};
 
-boot();
+/* ---------- ครั้งแรก: แผ่นเริ่มต้น + บทสอนใช้งาน ----------
+   ขั้นตอน (เก็บใน localStorage 'cdp.onb'): search → play → lyrics → done
+   แผ่นเริ่มต้น = ค้นจาก YouTube Data API ผ่านเซิร์ฟเวอร์ (แคชร่วมทุกคน 25 วัน จึงแทบไม่กินโควตา) ไม่ฝังรหัสวิดีโอไว้ในโค้ด */
+const STARTER=['Studio Ghibli','Final Fantasy'],SUGGEST=['Your Name','Demon Slayer','Spirited Away','Final Fantasy VII','Harry Potter','Stranger Things'];
+const onbGet=()=>{try{return localStorage.getItem('cdp.onb')}catch{return 'done'}},onbSet=v=>{try{localStorage.setItem('cdp.onb',v)}catch{}};
+const touchUI=matchMedia('(pointer:coarse)').matches;
+let tipEl=null;
+function showTip(el,text,okBtn){
+  const t=$('#tip');tipEl=el;t.querySelector('span').textContent=text;t.querySelector('button').hidden=!okBtn;t.hidden=false;
+  const r=el.getBoundingClientRect();if(r.top<0||r.bottom+t.offsetHeight+24>innerHeight)el.scrollIntoView({block:'center'});   // ให้เห็นเป้าหมายพร้อมที่ว่างวางป้าย
+  placeTip();
+}
+function hideTip(){$('#tip').hidden=true;tipEl=null}
+function placeTip(){   // วางใต้เป้าหมาย ถ้าล้นจอหรือไปทับจอวิดีโอ ย้ายไปไว้ด้านบน
+  const t=$('#tip');if(!tipEl||t.hidden)return;
+  if(!tipEl.isConnected||!tipEl.getClientRects().length){hideTip();return}
+  const r=tipEl.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,sc=$('#screen').getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth){t.style.visibility='hidden';return}   // เป้าหมายเลื่อนพ้นจอ/แฟ้มปิด
+  t.style.visibility='';
+  const x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2));
+  const hit=y=>document.body.classList.contains('hasdisc')&&x<sc.right&&x+w>sc.left&&y<sc.bottom&&y+h>sc.top;
+  let y=r.bottom+12,up=false;if(y+h>innerHeight-8||hit(y)){y=r.top-h-12;up=true}
+  if(up&&(y<8||hit(y))){t.style.visibility='hidden';return}     // ทั้งบนและล่างชนจอวิดีโอ/ล้นจอ: ซ่อนไว้ก่อน (ห้ามบังวิดีโอ)
+  t.classList.toggle('up',up);t.style.left=x+'px';t.style.top=y+'px';t.style.setProperty('--ax',Math.max(10,Math.min(w-24,r.left+r.width/2-x-7))+'px');
+}
+addEventListener('resize',placeTip);$('#drawer').addEventListener('transitionend',placeTip);addEventListener('scroll',placeTip,{passive:true});$('#folders').addEventListener('scroll',placeTip,{passive:true});
+$('#tip button').onclick=()=>{hideTip();onbSet('done')};
+function onbStep(){   // เรียกจาก ui(): ไปขั้นถัดไปเมื่อผู้ใช้ทำตามแล้ว
+  const s=onbGet();
+  if(s==='play'&&cur&&state==='playing'){onbSet('lyrics');setTimeout(()=>{if(onbGet()==='lyrics'&&!lyOpen)showTip($('#lyb'),'กดปุ่มนี้ดูเนื้อเพลงแบบคาราโอเกะ พร้อมคำอ่านและคำแปลไทย',true)},600)}
+  else if(s==='lyrics'&&lyOpen){hideTip();onbSet('done')}
+}
+function pointAtFirstDisc(){
+  const el=document.querySelector('#folders .case.open .pk .disc')||document.querySelector('.desk>.disc');if(!el)return;
+  showTip(el,touchUI?'แตะแผ่นเพื่อเล่นเลย (กดค้างเพื่อลากไปจัดที่อื่น)':'คลิกแผ่นเพื่อเล่น หรือลากไปวางในเครื่องเล่น');
+}
+async function addStarter(){for(const q of STARTER)await addFromQuery(q,true)}
+let onbBusy=false;
+async function onbRun(q){
+  q=q.trim();if(!q||onbBusy)return;onbBusy=true;$('#onbgo').disabled=true;$('#onbq').value=q;$('#onberr').textContent='';
+  const f=await addFromQuery(q);onbBusy=false;$('#onbgo').disabled=false;
+  if(!f){$('#onberr').textContent=$('#msg').textContent||'ค้นไม่สำเร็จ ลองพิมพ์ชื่อใหม่อีกครั้ง';$('#onbq').focus();return}
+  $('#onb').hidden=true;onbSet('play');requestAnimationFrame(()=>setTimeout(pointAtFirstDisc,350));addStarter();
+}
+function onbOpen(){
+  $('#onbdisc').innerHTML=`<div class="disc" style="--w:84px;--h:210"><div class="plate"><div class="spin"><i class="art" style="background:conic-gradient(from 30deg,#ff7ad3,#7affd6,#7ab0ff,#fff27a,#ff7ad3)"></i><i class="clear"></i></div><i class="shine"></i></div></div>`;
+  $('#chips').innerHTML=SUGGEST.map(x=>`<button type="button">${esc(x)}</button>`).join('');
+  $('#onblog').hidden=!sb;$('#onb').hidden=false;onbSet('search');if(!touchUI)$('#onbq').focus();
+}
+$('#onbf').onsubmit=e=>{e.preventDefault();onbRun($('#onbq').value)};
+$('#onblogin').onclick=()=>$('#login').click();
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)onbRun(b.textContent)};
+$('#onbskip').onclick=()=>{$('#onb').hidden=true;onbSet('done');addStarter().then(()=>{if(S.folders.length)$('#msg').textContent='ใส่แผ่นเริ่มต้นไว้ในแฟ้มแล้ว กด “📁 แฟ้มเก็บ CD” เพื่อเลือกฟัง'})};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#onb').hidden)$('#onbskip').click()});
+boot();   // ต้องอยู่หลังโค้ดบทสอน (const ที่ applyUser ใช้ ต้องประกาศก่อน)
 /* ---------- ติดตั้งเป็นแอป (PWA) ---------- */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e)));
 { const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   let bip=null;const btn=$('#inst');
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;btn.hidden=false});
-  addEventListener('appinstalled',()=>{bip=null;btn.hidden=true;$('#msg').textContent='ติดตั้งแล้ว เปิดจากไอคอน CD Player บนหน้าจอได้เลย'});
+  addEventListener('appinstalled',()=>{bip=null;btn.hidden=true;$('#msg').textContent='ติดตั้งแล้ว เปิดจากไอคอน DiscBinder บนหน้าจอได้เลย'});
   if(ios&&!standalone)btn.hidden=false;
   btn.onclick=async()=>{if(bip){bip.prompt();await bip.userChoice.catch(()=>{});bip=null;btn.hidden=true}else{if(state==='playing')yt.pauseVideo();$('#iosInst').showModal()}};   // หน้าต่างบังจอวิดีโอ → พักเพลงก่อน (ข้อตกลง YouTube)
 }
