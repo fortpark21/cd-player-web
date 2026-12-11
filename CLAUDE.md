@@ -1,4 +1,4 @@
-# CD Player (web) — คู่มือสำหรับ Claude
+# DiscBinder (เดิม CD Player, repo cd-player-web) — คู่มือสำหรับ Claude
 
 เว็บแอปไฟล์เดียว `index.html` (HTML/CSS/JS ล้วน ไม่มี build) โฮสต์บน GitHub Pages จาก branch `main`
 ต้นฉบับคือโปรแกรมเดสก์ท็อป `CD-Player.exe` (Node/Express) — เวอร์ชันนี้แยกเซิร์ฟเวอร์ไปเป็น Supabase
@@ -34,3 +34,9 @@ e2e จำลอง YouTube/Supabase/LRCLIB/MyMemory ทั้งหมด (ไ�
 - มือถือเปิดแฟ้ม/เนื้อเพลง: จอวิดีโอย้ายไปบนสุดเต็มกว้าง (ตัว iframe ต้อง ≥200px ไม่นับขอบ 2px)
 - `manifest.webmanifest`, `sw.js` (เน็ตก่อน-แคชทีหลัง เฉพาะไฟล์ของเว็บเราเอง ห้ามแคชของ YouTube), `icons/` · เปลี่ยนรายการไฟล์ใน sw.js → เพิ่มเลข `CACHE`
 - `privacy.html` เขียนตามเกณฑ์ Google OAuth + YouTube API (Limited Use, ลิงก์ ToS/Privacy, การถอนสิทธิ์, การลบข้อมูล) · ปุ่ม “ลบข้อมูลในบัญชี” ในแฟ้ม = ลบแถว `libraries` + ออกจากระบบ · บันทึกครั้งต่อๆ ไปใช้ update (แถวหาย = ถูกลบจากเครื่องอื่น → ออกจากระบบ ไม่สร้างคืน)
+
+## ผู้ใช้ใหม่ (บทสอน + แผ่นเริ่มต้น)
+- คลังว่าง + `localStorage['cdp.onb']` ยังไม่ done → หน้าต่าง `#onb` ถามชื่อเรื่องที่ชอบ (ชิป `SUGGEST`) → ค้นด้วย `addFromQuery` → ป้าย `#tip` ชี้แผ่น → เล่นแล้วชี้ปุ่มเนื้อเพลง → เปิดเนื้อเพลง = done
+- แผ่นเริ่มต้น `STARTER` = ค้นผ่าน API แบบเงียบ (`addFromQuery(q,true)`) ไม่ฝังรหัสวิดีโอ (ข้อมูล YouTube ต้องรีเฟรชใน 30 วัน และแคชเซิร์ฟเวอร์ใช้ร่วมกันจึงไม่กินโควตา)
+- เทสต์: `setup(page, log)` ตั้ง onb=done ให้อัตโนมัติ · ส่ง `{ onb: true }` เพื่อทดสอบบทสอน
+- ป้าย `#tip` ห้ามทับจอวิดีโอ (`placeTip` ย้ายขึ้นบนถ้าชน)

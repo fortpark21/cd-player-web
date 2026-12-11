@@ -1,6 +1,6 @@
 {
-  "name": "CD Player",
-  "short_name": "CD Player",
+  "name": "DiscBinder",
+  "short_name": "DiscBinder",
   "description": "เครื่องเล่น CD ในเบราว์เซอร์ เล่นเพลงผ่าน YouTube จัดแผ่นใส่แฟ้ม พร้อมเนื้อเพลงคาราโอเกะ",
   "lang": "th",
   "id": "./",

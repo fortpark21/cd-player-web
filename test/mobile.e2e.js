@@ -114,6 +114,43 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   assert(!(await sm.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'จอ 360px ไม่ล้นจอ');
   await sm.screenshot({ path: SHOT + '/m7-small.png' });
 
+  // ---------- ผู้ใช้ใหม่: บทสอนใช้งาน + แผ่นเริ่มต้น ----------
+  const o = await b.newContext({ ...devices['Pixel 7'], deviceScaleFactor: 1 }); const n = await o.newPage(); const ol = [];
+  n.on('pageerror', e => errs.push('onb: ' + e.message)); await setup(n, ol, { onb: true });
+  await n.goto(BASE); await n.waitForTimeout(700);
+  assert(await n.isVisible('#onb'), 'ผู้ใช้ใหม่เห็นหน้าถามชื่อเรื่องที่ชอบ');
+  await n.screenshot({ path: SHOT + '/o1-welcome.png' });
+  await n.tap('#chips button'); await n.waitForTimeout(600);
+  assert(!(await n.isVisible('#onb')) && await n.evaluate(() => isOpen()), 'แตะชื่อแนะนำ = ค้นแล้วเปิดแฟ้มให้');
+  assert(await n.isVisible('#tip') && (await n.textContent('#tip')).includes('แตะแผ่น'), 'มีป้ายชี้ให้แตะแผ่น');
+  await n.waitForFunction(() => S.folders.length === 3, null, { timeout: 5000 }).catch(() => {});
+  assert(ol.includes('q:Studio Ghibli') && ol.includes('q:Final Fantasy'), 'ใส่แผ่นเริ่มต้นให้ด้วย');
+  await n.screenshot({ path: SHOT + '/o2-tip-disc.png' });
+  assert(await n.waitForFunction(() => S.folders.length === 3, null, { timeout: 5000 }).then(() => true, () => false), 'มี 3 แฟ้ม (ของผู้ใช้ + เริ่มต้น 2)');
+  await n.waitForTimeout(400);
+  assert(await n.isVisible('#tip'), 'ป้ายยังอยู่หลังแผ่นเริ่มต้นโหลดเสร็จ');
+  await n.tap('#folders .case.open .pk .disc'); await n.waitForTimeout(1200);
+  assert(await n.isVisible('#tip') && (await n.textContent('#tip')).includes('เนื้อเพลง'), 'เล่นแล้ว ป้ายชี้ปุ่มเนื้อเพลง');
+  const tb = await n.locator('#tip').boundingBox(), scb = await n.locator('#screen').boundingBox();
+  assert(tb.y >= scb.y + scb.height || tb.y + tb.height <= scb.y, 'ป้ายไม่ทับจอวิดีโอ');
+  await n.screenshot({ path: SHOT + '/o3-tip-lyrics.png' });
+  await n.tap('#lyb'); await n.waitForTimeout(400);
+  assert(!(await n.isVisible('#tip')) && await n.evaluate(() => localStorage.getItem('cdp.onb') === 'done'), 'เปิดเนื้อเพลง = จบบทสอน');
+  await n.reload(); await n.waitForTimeout(600);
+  assert(!(await n.isVisible('#onb')), 'เปิดครั้งต่อไปไม่ขึ้นบทสอนซ้ำ');
+  // ข้ามบทสอน = ได้แผ่นเริ่มต้นอย่างเดียว
+  const k = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage(); const kl = [];
+  await setup(k, kl, { onb: true }); await k.goto(BASE); await k.waitForTimeout(600);
+  await k.screenshot({ path: SHOT + '/o4-welcome-desktop.png' });
+  await k.click('#onbskip');
+  assert(await k.waitForFunction(() => S.folders.length === 2 && localStorage.getItem('cdp.onb') === 'done', null, { timeout: 5000 }).then(() => true, () => false), 'ข้ามแล้วยังได้แผ่นเริ่มต้น 2 แฟ้ม');
+  assert(await k.evaluate(() => S.folders.every(f => f.starter)), 'แผ่นเริ่มต้นถูกทำเครื่องหมายไว้ (ไม่ยัดเข้าบัญชีเดิม)');
+  // ค้นไม่สำเร็จ: ต้องเห็นเหตุผลในหน้าต่างบทสอน
+  const e3 = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage(); await setup(e3, [], { onb: true });
+  await e3.route(/functions\/v1\/api/, r => r.fulfill({ status: 429, json: { error: 'ใช้งานถี่เกินไป' } }));
+  await e3.goto(BASE); await e3.waitForTimeout(600); await e3.fill('#onbq', 'x'); await e3.click('#onbgo'); await e3.waitForTimeout(500);
+  assert(await e3.isVisible('#onberr') && (await e3.textContent('#onberr')).includes('ถี่เกินไป') && await e3.isVisible('#onb'), 'ค้นไม่สำเร็จ บอกเหตุผลในหน้าต่าง');
+
   assert(errs.length === 0, 'ไม่มี error ในหน้า: ' + errs.join(' | '));
   await b.close();
 })();
